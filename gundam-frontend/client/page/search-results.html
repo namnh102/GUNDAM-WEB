@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Results - Gundam UP&GO</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/allproduct.css">
+    <link rel="stylesheet" href="../assets/css/search-results.css">
+    <script src="../assets/js/main.js"></script>
+
+    <script src="../assets/js/cart.js"></script>
+    <script src="../assets/js/product.js"></script>
+    <script src="../assets/js/order.js"></script>
+    <script src="../assets/js/search-results.js"></script>
+    <script src="../assets/js/apiService.js"></script>
+    <style>
+        html,body{
+            margin:0px;
+            height:100%;
+            overflow-x: hidden;
+            background-color: #F5F5F5;
+        }
+    </style>
+</head>
+<body>
+<div class ="header">
+    <div class="title t1">
+        <a href="allproduct.html">New & Featured</a>
+        <div class="menu-dropdown featured-dropdown">
+            <div class="featured-grid">
+                <div class="featured-item">
+                    <img src="../assets/images/mohinh1.jpg" alt="Pre-orders">
+                    <p>Pre-orders</p>
+                </div>
+                <div class="featured-item">
+                    <img src="../assets/images/mohinh2.jpg" alt="Exclusives">
+                    <p>Exclusives</p>
+                </div>
+                <div class="featured-item">
+                    <img src="../assets/images/mohinh3.jpg" alt="Special Offers">
+                    <p>Special Offers</p>
+                </div>
+                <div class="featured-item">
+                    <img src="../assets/images/mohinh4.jpg" alt="New Releases">
+                    <p>New Releases</p>
+                </div>
+                <div class="featured-item">
+                    <img src="../assets/images/mohinh5.jpg" alt="Best Sellers">
+                    <p>Best Sellers</p>
+                </div>
+                <div class="featured-item">
+                    <img src="../assets/images/mohinh6.jpg" alt="Limited Edition">
+                    <p>Limited Edition</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- SERIES Dropdown -->
+    <div class="title t2">
+        <a href="#">SERIES</a>
+        <div class="menu-dropdown series-dropdown">
+            <div class="series-columns">
+                <!-- Cột 1 -->
+                <div class="series-col">
+                    <div class="series-header">GUNDAM UNIVERSE</div>
+                    <a href="#" class="dropdown-link">Mobile Suit Gundam</a>
+                    <a href="#" class="dropdown-link">Gundam SEED</a>
+                    <a href="#" class="dropdown-link">Gundam Wing</a>
+                    <a href="#" class="dropdown-link">Gundam 00</a>
+                    <a href="#" class="dropdown-link">Iron-Blooded Orphans</a>
+                </div>
+                
+                <!-- Cột 2 -->
+                <div class="series-col">
+                    <div class="series-header">GUNDAM TIMELINE</div>
+                    <a href="#" class="dropdown-link">Universal Century</a>
+                    <a href="#" class="dropdown-link">Future Century</a>
+                    <a href="#" class="dropdown-link">After Colony</a>
+                    <a href="#" class="dropdown-link">Post Disaster</a>
+                    <a href="#" class="dropdown-link">Cosmic Era</a>
+                </div>
+                
+                <!-- Cột 3 -->
+                <div class="series-col">
+                    <div class="series-header">FEATURED SERIES</div>
+                    <a href="#" class="dropdown-link">Witch from Mercury</a>
+                    <a href="#" class="dropdown-link">Gundam Build Series</a>
+                    <a href="#" class="dropdown-link">SD Gundam</a>
+                    <a href="#" class="dropdown-link">G Gundam</a>
+                    <a href="#" class="dropdown-link">Gundam Unicorn</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MEGA Dropdown -->
+    <div class="title t3">
+        <a href="#">MEGA</a>
+        <div class="menu-dropdown mega-dropdown">
+            <a href="#" class="dropdown-link">MEGA Size (1/48)</a>
+            <a href="#" class="dropdown-link">MEGA Collection</a>
+            <a href="#" class="dropdown-link">MEGA Limited Edition</a>
+            <a href="#" class="dropdown-link">MEGA Perfect Grade</a>
+            <a href="#" class="dropdown-link">MEGA Accessories</a>
+        </div>
+    </div>
+    
+    <!-- TYPE Dropdown -->
+    <div class="title t4">
+        <a href="#">TYPE</a>
+        <div class="menu-dropdown type-dropdown">
+            <div class="type-columns">
+                <!-- Cột 1 -->
+                <div class="type-col">
+                    <a href="#" class="dropdown-link">Perfect Grade (PG)</a>
+                    <a href="#" class="dropdown-link">Master Grade (MG)</a>
+                    <a href="#" class="dropdown-link">Real Grade (RG)</a>
+                    <a href="#" class="dropdown-link">High Grade (HG)</a>
+                    <a href="#" class="dropdown-link">Entry Grade (EG)</a>
+                </div>
+                
+                <!-- Cột 2 -->
+                <div class="type-col">
+                    <a href="#" class="dropdown-link">SD Gundam</a>
+                    <a href="#" class="dropdown-link">Action Figures</a>
+                    <a href="#" class="dropdown-link">Gunpla Accessories</a>
+                    <a href="#" class="dropdown-link">Tools & Paints</a>
+                    <a href="#" class="dropdown-link">Display Cases</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="imglogo-home"><a href="index.html"><img src="../assets/images/logo.png" alt="anhlogoanhlogo"></a></div>
+    <div class="search-container">
+        <input type="text" placeholder="search" id="search-input">
+        <button><img src="../assets/images/search-regular-24.png" alt=""></button>
+    </div>
+    <div id="auth-container">
+        <div class="login si"><a href="login.html" id="sign-in-link">Sign in /</a></div>
+        <div class="login re"><a href="register.html" id="register-link">Register</a></div>
+    </div>
+    <div id="user-account" style="display: none;">
+        <a href="account.html">
+            <img src="../assets/images/user.jpg" alt="User Icon">
+            <span>My Account</span>
+        </a>
+    </div>
+    <div class="support"><a href="#"><img src="../assets/images/image2.png" alt="logo-phone"></a></div>
+    <div class="address-store"><a href="#"><img src="../assets/images/image3.png" alt="logo-address-store"></a></div>
+    <div class="cart-icon">
+        <a href="cart.html">
+            <img src="../assets/images/cart.png" alt="Giỏ hàng">
+            <span id="cart-count">0</span>
+        </a>
+    </div>
+</div>
+
+<!-- Search Results Section -->
+<div class="search-results-container">
+    <div class="search-header">
+        <h1 id="search-title">Search Results</h1>
+        <div class="search-info">
+            <span id="results-count">0 results found</span>
+            <div class="search-filters">
+                <label for="category-filter">Category:</label>
+                <select id="category-filter">
+                    <option value="">All Categories</option>
+                    <option value="MG">Master Grade (MG)</option>
+                    <option value="RG">Real Grade (RG)</option>
+                    <option value="HG">High Grade (HG)</option>
+                    <option value="PG">Perfect Grade (PG)</option>
+                </select>
+                
+                <label for="price-filter">Price Range:</label>
+                <select id="price-filter">
+                    <option value="">All Prices</option>
+                    <option value="under-2m">Under 2,000,000₫</option>
+                    <option value="2m-5m">2,000,000₫ - 5,000,000₫</option>
+                    <option value="over-5m">Over 5,000,000₫</option>
+                </select>
+
+                <label for="sort-filter">Sort by:</label>
+                <select id="sort-filter">
+                    <option value="relevance">Relevance</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name-az">Name: A-Z</option>
+                    <option value="name-za">Name: Z-A</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Suggestions -->
+    <div class="search-suggestions" id="search-suggestions" style="display: none;">
+        <h3>Did you mean?</h3>
+        <div class="suggestions-list" id="suggestions-list"></div>
+    </div>
+
+    <!-- Results Grid -->
+    <div class="search-results-grid" id="search-results-grid">
+        <!-- Results will be populated by JavaScript -->
+    </div>
+
+    <!-- No Results -->
+    <div class="no-results" id="no-results" style="display: none;">
+        <div class="no-results-icon">🔍</div>
+        <h3>No results found</h3>
+        <p>We couldn't find any products matching your search.</p>
+        <div class="search-suggestions-alt">
+            <h4>Try searching for:</h4>
+            <div class="suggestion-tags">
+                <span class="suggestion-tag" data-search="gundam">Gundam</span>
+                <span class="suggestion-tag" data-search="MG">Master Grade</span>
+                <span class="suggestion-tag" data-search="RG">Real Grade</span>
+                <span class="suggestion-tag" data-search="barbatos">Barbatos</span>
+                <span class="suggestion-tag" data-search="exia">Exia</span>
+            </div>
+        </div>
+        <a href="allproduct.html" class="view-all-btn">View All Products</a>
+    </div>
+
+    <!-- Related Searches -->
+    <div class="related-searches" id="related-searches">
+        <h3>Related Searches</h3>
+        <div class="related-tags" id="related-tags">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </div>
+</div>
+
+<!-- Recently Viewed -->
+<div class="recently-viewed" id="recently-viewed" style="display: none;">
+    <h3>Recently Viewed</h3>
+    <div class="recently-viewed-grid" id="recently-viewed-grid">
+        <!-- Will be populated by JavaScript -->
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="column f1">
+        <div class="logo">
+            <img src="../assets/images/logo.png" alt="UP & GO">
+        </div>
+        <div class="contact-info">
+            Giới thiệu về UP & GO <br>
+            Học Viện Bưu Chính Viễn Thông <br>
+            ☎ 0123456789 <br>
+            Đăng ký kinh doanh: 123456789
+        </div>
+    </div>
+    <div class="column f2">
+        <h3>CHÍNH SÁCH</h3>
+        <ul>
+            <li><a href="#">Chính sách đổi trả & hoàn tiền</a></li>
+            <li><a href="#">Điều khoản người dùng</a></li>
+            <li><a href="#">Chính sách giao hàng và kiểm hàng</a></li>
+            <li><a href="#">Chính sách mua hàng & thanh toán</a></li>
+        </ul>
+    </div>
+    <div class="column f3">
+        <h3>HƯỚNG DẪN</h3>
+        <ul>
+            <li><a href="#">Hướng dẫn mua hàng</a></li>
+            <li><a href="#">Hướng dẫn thanh toán</a></li>
+        </ul>
+        <h3>TỔNG ĐÀI HỖ TRỢ</h3>
+        <p class="hotline">HOTLINE: 0123456789 (9h-22h)</p>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gundam UP&GO Admin | Settings</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/admin-settings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../assets/js/admin-dashboard.js" defer></script>
+    <script src="../assets/js/admin-settings.js" defer></script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation (Same as Dashboard) -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="../assets/images/logo.png" alt="Gundam UP&GO" class="logo-img">
+                <span class="logo-text">UP&GO Admin</span>
+            </div>
+            
+            <div class="admin-info">
+                <img src="../assets/images/user.jpg" alt="Admin" class="admin-avatar">
+                <div class="admin-details">
+                    <h4 class="admin-name">Admin User</h4>
+                    <span class="admin-role">Administrator</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="index.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="orders.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="customers.html">
+                            <i class="fas fa-users"></i>
+                            <span>Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="categories.html">
+                            <i class="fas fa-tags"></i>
+                            <span>Categories</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="inventory.html">
+                            <i class="fas fa-warehouse"></i>
+                            <span>Inventory</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="reports.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header (Same as Dashboard) -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button id="toggle-sidebar" class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-container">
+                        <input type="text" placeholder="Search settings...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                    <div class="date-display">
+                        <i class="fas fa-calendar"></i>
+                        <span id="current-date">May 18, 2025</span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Settings Page Content -->
+            <div class="settings-container">
+                <h1 class="page-title">Settings</h1>
+                
+                <div class="settings-layout">
+                    <!-- Settings Navigation -->
+                    <div class="settings-nav">
+                        <ul>
+                            <li class="active" data-tab="general">
+                                <i class="fas fa-store"></i> General
+                            </li>
+                            <li data-tab="store-appearance">
+                                <i class="fas fa-palette"></i> Store Appearance
+                            </li>
+                            <li data-tab="localization">
+                                <i class="fas fa-globe"></i> Localization
+                            </li>
+                            <li data-tab="payment">
+                                <i class="fas fa-credit-card"></i> Payment Methods
+                            </li>
+                            <li data-tab="shipping">
+                                <i class="fas fa-truck"></i> Shipping
+                            </li>
+                            <li data-tab="tax">
+                                <i class="fas fa-file-invoice"></i> Tax
+                            </li>
+                            <li data-tab="notifications">
+                                <i class="fas fa-bell"></i> Notifications
+                            </li>
+                            <li data-tab="users">
+                                <i class="fas fa-user-cog"></i> User Accounts
+                            </li>
+                            <li data-tab="integrations">
+                                <i class="fas fa-plug"></i> Integrations
+                            </li>
+                            <li data-tab="backup">
+                                <i class="fas fa-database"></i> Backup & Import
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Settings Content -->
+                    <div class="settings-content">
+                        <!-- General Settings -->
+                        <div class="settings-tab active" id="general-tab">
+                            <div class="settings-header">
+                                <h2>General Settings</h2>
+                                <p>Basic information about your store</p>
+                            </div>
+                            
+                            <div class="settings-section">
+                                <div class="settings-section-header">
+                                    <h3>Store Information</h3>
+                                </div>
+                                
+                                <div class="settings-form">
+                                    <div class="form-group">
+                                        <label for="store-name">Store Name*</label>
+                                        <input type="text" id="store-name" value="Gundam UP&GO" required>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="store-email">Store Email*</label>
+                                            <input type="email" id="store-email" value="info@gundamupgo.com" required>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="store-phone">Store Phone</label>
+                                            <input type="tel" id="store-phone" value="+84 123 456 789">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="store-address">Store Address</label>
+                                        <textarea id="store-address" rows="3">123 Gundam Street, District 1, Ho Chi Minh City, Vietnam</textarea>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="store-country">Country</label>
+                                            <select id="store-country">
+                                                <option value="VN" selected>Vietnam</option>
+                                                <option value="US">United States</option>
+                                                <option value="JP">Japan</option>
+                                                <option value="SG">Singapore</option>
+                                                <option value="MY">Malaysia</option>
+                                                <option value="TH">Thailand</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="store-timezone">Timezone</label>
+                                            <select id="store-timezone">
+                                                <option value="Asia/Ho_Chi_Minh" selected>Asia/Ho Chi Minh (GMT+7)</option>
+                                                <option value="Asia/Tokyo">Asia/Tokyo (GMT+9)</option>
+                                                <option value="America/New_York">America/New York (GMT-5)</option>
+                                                <option value="Europe/London">Europe/London (GMT+0)</option>
+                                                <option value="Asia/Singapore">Asia/Singapore (GMT+8)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="store-description">Store Description</label>
+                                        <textarea id="store-description" rows="4">Gundam UP&GO - Your ultimate destination for high-quality Gundam model kits and merchandise in Vietnam.</textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-section">
+                                <div class="settings-section-header">
+                                    <h3>Store Logo & Favicon</h3>
+                                </div>
+                                
+                                <div class="settings-form">
+                                    <div class="form-row">
+                                        <div class="form-group logo-upload">
+                                            <label>Store Logo</label>
+                                            <div class="logo-preview">
+                                                <img src="../assets/images/logo.png" alt="Store Logo" id="logo-preview-img">
+                                                <div class="logo-upload-controls">
+                                                    <label for="logo-upload" class="upload-btn">
+                                                        <i class="fas fa-upload"></i> Upload Logo
+                                                    </label>
+                                                    <input type="file" id="logo-upload" accept="image/*" style="display: none;">
+                                                    <button class="remove-btn" id="remove-logo">
+                                                        <i class="fas fa-trash"></i> Remove
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <small>Recommended size: 250x80px. Max size: 1MB. Formats: PNG, JPG, SVG</small>
+                                        </div>
+                                        
+                                        <div class="form-group favicon-upload">
+                                            <label>Favicon</label>
+                                            <div class="favicon-preview">
+                                                <img src="../assets/images/favicon.png" alt="Favicon" id="favicon-preview-img">
+                                                <div class="favicon-upload-controls">
+                                                    <label for="favicon-upload" class="upload-btn">
+                                                        <i class="fas fa-upload"></i> Upload Favicon
+                                                    </label>
+                                                    <input type="file" id="favicon-upload" accept="image/*" style="display: none;">
+                                                    <button class="remove-btn" id="remove-favicon">
+                                                        <i class="fas fa-trash"></i> Remove
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <small>Recommended size: 32x32px or 64x64px. Formats: ICO, PNG</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-section">
+                                <div class="settings-section-header">
+                                    <h3>Business Hours</h3>
+                                </div>
+                                
+                                <div class="settings-form">
+                                    <div class="business-hours">
+                                        <div class="business-day">
+                                            <div class="day-name">Monday</div>
+                                            <div class="day-hours">
+                                                <div class="form-row">
+                                                    <div class="form-group">
+                                                        <select class="open-time">
+                                                            <option value="09:00">09:00 AM</option>
+                                                            <option value="10:00">10:00 AM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                    <span class="hours-separator">to</span>
+                                                    <div class="form-group">
+                                                        <select class="close-time">
+                                                            <option value="17:00">05:00 PM</option>
+                                                            <option value="18:00" selected>06:00 PM</option>
+                                                            <option value="19:00">07:00 PM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="business-day">
+                                            <div class="day-name">Tuesday</div>
+                                            <div class="day-hours">
+                                                <div class="form-row">
+                                                    <div class="form-group">
+                                                        <select class="open-time">
+                                                            <option value="09:00">09:00 AM</option>
+                                                            <option value="10:00">10:00 AM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                    <span class="hours-separator">to</span>
+                                                    <div class="form-group">
+                                                        <select class="close-time">
+                                                            <option value="17:00">05:00 PM</option>
+                                                            <option value="18:00" selected>06:00 PM</option>
+                                                            <option value="19:00">07:00 PM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="business-day">
+                                            <div class="day-name">Wednesday</div>
+                                            <div class="day-hours">
+                                                <div class="form-row">
+                                                    <div class="form-group">
+                                                        <select class="open-time">
+                                                            <option value="09:00">09:00 AM</option>
+                                                            <option value="10:00">10:00 AM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                    <span class="hours-separator">to</span>
+                                                    <div class="form-group">
+                                                        <select class="close-time">
+                                                            <option value="17:00">05:00 PM</option>
+                                                            <option value="18:00" selected>06:00 PM</option>
+                                                            <option value="19:00">07:00 PM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="business-day">
+                                            <div class="day-name">Thursday</div>
+                                            <div class="day-hours">
+                                                <div class="form-row">
+                                                    <div class="form-group">
+                                                        <select class="open-time">
+                                                            <option value="09:00">09:00 AM</option>
+                                                            <option value="10:00">10:00 AM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                    <span class="hours-separator">to</span>
+                                                    <div class="form-group">
+                                                        <select class="close-time">
+                                                            <option value="17:00">05:00 PM</option>
+                                                            <option value="18:00" selected>06:00 PM</option>
+                                                            <option value="19:00">07:00 PM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="business-day">
+                                            <div class="day-name">Friday</div>
+                                            <div class="day-hours">
+                                                <div class="form-row">
+                                                    <div class="form-group">
+                                                        <select class="open-time">
+                                                            <option value="09:00">09:00 AM</option>
+                                                            <option value="10:00">10:00 AM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                    <span class="hours-separator">to</span>
+                                                    <div class="form-group">
+                                                        <select class="close-time">
+                                                            <option value="17:00">05:00 PM</option>
+                                                            <option value="18:00">06:00 PM</option>
+                                                            <option value="19:00" selected>07:00 PM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="business-day">
+                                            <div class="day-name">Saturday</div>
+                                            <div class="day-hours">
+                                                <div class="form-row">
+                                                    <div class="form-group">
+                                                        <select class="open-time">
+                                                            <option value="09:00">09:00 AM</option>
+                                                            <option value="10:00" selected>10:00 AM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                    <span class="hours-separator">to</span>
+                                                    <div class="form-group">
+                                                        <select class="close-time">
+                                                            <option value="17:00">05:00 PM</option>
+                                                            <option value="18:00">06:00 PM</option>
+                                                            <option value="19:00" selected>07:00 PM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="business-day">
+                                            <div class="day-name">Sunday</div>
+                                            <div class="day-hours">
+                                                <div class="form-row">
+                                                    <div class="form-group">
+                                                        <select class="open-time">
+                                                            <option value="09:00">09:00 AM</option>
+                                                            <option value="10:00" selected>10:00 AM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                    <span class="hours-separator">to</span>
+                                                    <div class="form-group">
+                                                        <select class="close-time">
+                                                            <option value="17:00" selected>05:00 PM</option>
+                                                            <option value="18:00">06:00 PM</option>
+                                                            <option value="19:00">07:00 PM</option>
+                                                            <option value="closed">Closed</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-section">
+                                <div class="settings-section-header">
+                                    <h3>Social Media</h3>
+                                </div>
+                                
+                                <div class="settings-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="facebook-url">
+                                                <i class="fab fa-facebook"></i> Facebook URL
+                                            </label>
+                                            <input type="url" id="facebook-url" value="https://facebook.com/gundamupgo">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="instagram-url">
+                                                <i class="fab fa-instagram"></i> Instagram URL
+                                            </label>
+                                            <input type="url" id="instagram-url" value="https://instagram.com/gundamupgo">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="youtube-url">
+                                                <i class="fab fa-youtube"></i> YouTube URL
+                                            </label>
+                                            <input type="url" id="youtube-url" value="https://youtube.com/gundamupgo">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="tiktok-url">
+                                                <i class="fab fa-tiktok"></i> TikTok URL
+                                            </label>
+                                            <input type="url" id="tiktok-url" value="">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary">Reset Changes</button>
+                                <button type="button" class="btn-primary">Save Changes</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Store Appearance Settings -->
+                        <div class="settings-tab" id="store-appearance-tab">
+                            <div class="settings-header">
+                                <h2>Store Appearance</h2>
+                                <p>Customize the look and feel of your store</p>
+                            </div>
+                            
+                            <div class="settings-section">
+                                <div class="settings-section-header">
+                                    <h3>Theme Settings</h3>
+                                </div>
+                                
+                                <div class="settings-form">
+                                    <div class="form-row theme-selector">
+                                        <div class="theme-option active">
+                                            <div class="theme-preview">
+                                                <img src="../assets/images/admin/theme-default.jpg" alt="Default Theme">
+                                            </div>
+                                            <div class="theme-info">
+                                                <h4>Default Theme</h4>
+                                                <p>Modern dark theme with red accents</p>
+                                                <span class="theme-badge active">Active</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="theme-option">
+                                            <div class="theme-preview">
+                                                <img src="../assets/images/admin/theme-light.jpg" alt="Light Theme">
+                                            </div>
+                                            <div class="theme-info">
+                                                <h4>Light Theme</h4>
+                                                <p>Clean white theme with red accents</p>
+                                                <button class="activate-theme">Activate</button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="theme-option">
+                                            <div class="theme-preview">
+                                                <img src="../assets/images/admin/theme-gundam.jpg" alt="Gundam Theme">
+                                            </div>
+                                            <div class="theme-info">
+                                                <h4>Gundam Theme</h4>
+                                                <p>Themed after iconic Gundam colors</p>
+                                                <button class="activate-theme">Activate</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="custom-css">Custom CSS</label>
+                                            <textarea id="custom-css" rows="5" placeholder="/* Add your custom CSS here */"></textarea>
+                                            <small>Advanced: Add custom CSS to modify your store appearance</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-section">
+                                <div class="settings-section-header">
+                                    <h3>Color Scheme</h3>
+                                </div>
+                                
+                                <div class="settings-form">
+                                    <div class="form-row color-picker-row">
+                                        <div class="form-group">
+                                            <label for="primary-color">Primary Color</label>
+                                            <div class="color-picker">
+                                                <input type="color" id="primary-color" value="#FF0048">
+                                                <input type="text" value="#FF0048">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="secondary-color">Secondary Color</label>
+                                            <div class="color-picker">
+                                                <input type="color" id="secondary-color" value="#1F1F1F">
+                                                <input type="text" value="#1F1F1F">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="accent-color">Accent Color</label>
+                                            <div class="color-picker">
+                                                <input type="color" id="accent-color" value="#FFFFFF">
+                                                <input type="text" value="#FFFFFF">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="theme-preview-container">
+                                        <div class="theme-preview-header">Theme Preview</div>
+                                        <div class="theme-preview-content">
+                                            <div class="preview-element preview-header">
+                                                <div class="preview-logo"></div>
+                                                <div class="preview-nav"></div>
+                                            </div>
+                                            <div class="preview-element preview-body">
+                                                <div class="preview-sidebar"></div>
+                                                <div class="preview-main">
+                                                    <div class="preview-card"></div>
+                                                    <div class="preview-card"></div>
+                                                </div>
+                                            </div>
+                                            <div class="preview-element preview-footer"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-section">
+                                <div class="settings-section-header">
+                                    <h3>Homepage Layout</h3>
+                                </div>
+                                
+                                <div class="settings-form">
+                                    <div class="form-group">
+                                        <label for="homepage-slider">Homepage Slider</label>
+                                        <select id="homepage-slider">
+                                            <option value="enabled" selected>Enabled</option>
+                                            <option value="disabled">Disabled</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-row sortable-list-container">
+                                        <label>Homepage Sections Order</label>
+                                        <p class="section-help">Drag and drop to reorder sections</p>
+                                        <ul class="sortable-sections">
+                                            <li class="sortable-item">
+                                                <div class="handle"><i class="fas fa-grip-vertical"></i></div>
+                                                <div class="section-name">Featured Products</div>
+                                                <div class="section-toggle">
+                                                    <label class="switch">
+                                                        <input type="checkbox" checked>
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                </div>
+                                            </li>
+                                            <li class="sortable-item">
+                                                <div class="handle"><i class="fas fa-grip-vertical"></i></div>
+                                                <div class="section-name">New Arrivals</div>
+                                                <div class="section-toggle">
+                                                    <label class="switch">
+                                                        <input type="checkbox" checked>
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                </div>
+                                            </li>
+                                            <li class="sortable-item">
+                                                <div class="handle"><i class="fas fa-grip-vertical"></i></div>
+                                                <div class="section-name">Categories Showcase</div>
+                                                <div class="section-toggle">
+                                                    <label class="switch">
+                                                        <input type="checkbox" checked>
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                </div>
+                                            </li>
+                                            <li class="sortable-item">
+                                                <div class="handle"><i class="fas fa-grip-vertical"></i></div>
+                                                <div class="section-name">Special Offers</div>
+                                                <div class="section-toggle">
+                                                    <label class="switch">
+                                                        <input type="checkbox" checked>
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                </div>
+                                            </li>
+                                            <li class="sortable-item">
+                                                <div class="handle"><i class="fas fa-grip-vertical"></i></div>
+                                                <div class="section-name">Testimonials</div>
+                                                <div class="section-toggle">
+                                                    <label class="switch">
+                                                        <input type="checkbox">
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                </div>
+                                            </li>
+                                            <li class="sortable-item">
+                                                <div class="handle"><i class="fas fa-grip-vertical"></i></div>
+                                                <div class="section-name">Blog Posts</div>
+                                                <div class="section-toggle">
+                                                    <label class="switch">
+                                                        <input type="checkbox">
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary">Reset Changes</button>
+                                <button type="button" class="btn-primary">Save Changes</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Localization Settings -->
+                        <div class="settings-tab" id="localization-tab">
+                            <div class="settings-header">
+                                <h2>Localization</h2>
+                                <p>Regional and language settings</p>
+                            </div>
+                            
+                            <div class="settings-section">
+                                <div class="settings-section-header">
+                                    <h3>Regional Settings</h3>
+                                </div>
+                                
+                                <div class="settings-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="default-country">Default Country</label>
+                                            <select id="default-country">
+                                                <option value="VN" selected>Vietnam</option>
+                                                <option value="US">United States</option>
+                                                <option value="JP">Japan</option>
+                                                <option value="SG">Singapore</option>
+                                                <option value="MY">Malaysia</option>
+                                                <option value="TH">Thailand</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="default-language">Default Language</label>
+                                            <select id="default-language">
+                                                <option value="vi" selected>Vietnamese</option>
+                                                <option value="en">English</option>
+                                                <option value="jp">Japanese</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="date-format">Date Format</label>
+                                            <select id="date-format">
+                                                <option value="dd/mm/yyyy" selected>DD/MM/YYYY</option>
+                                                <option value="mm/dd/yyyy">MM/DD/YYYY</option>
+                                                <option value="yyyy-mm-dd">YYYY-MM-DD</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="time-format">Time Format</label>
+                                            <select id="time-format">
+                                                <option value="24h" selected>24-hour (14:30)</option>
+                                                <option value="12h">12-hour (2:30 PM)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-section">
+                                <div class="settings-section-header">
+                                    <h3>Currency Settings</h3>
+                                </div>
+                                
+                                <div class="settings-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="default-currency">Default Currency</label>
+                                            <select id="default-currency">
+                                                <option value="VND" selected>Vietnamese Dong (₫)</option>
+                                                <option value="USD">US Dollar ($)</option>
+                                                <option value="JPY">Japanese Yen (¥)</option>
+                                                <option value="EUR">Euro (€)</option>
+                                                <option value="SGD">Singapore Dollar (S$)</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="currency-format">Currency Format</label>
+                                            <select id="currency-format">
+                                                <option value="symbol_amount" selected>Symbol then amount (₫123,456)</option>
+                                                <option value="amount_symbol">Amount then symbol (123,456₫)</option>
+                                                <option value="code_amount">Code then amount (VND 123,456)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="thousand-separator">Thousand Separator</label>
+                                            <select id="thousand-separator">
+                                                <option value="comma" selected>Comma (,)</option>
+                                                <option value="dot">Dot (.)</option>
+                                                <option value="space">Space ( )</option>
+                                                <option value="none">None</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="decimal-separator">Decimal Separator</label>
+                                            <select id="decimal-separator">
+                                                <option value="dot" selected>Dot (.)</option>
+                                                <option value="comma">Comma (,)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="currency-decimals">Decimal Places</label>
+                                        <select id="currency-decimals">
+                                            <option value="0" selected>0 (123,456)</option>
+                                            <option value="2">2 (123,456.00)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="settings-section">
+                                <div class="settings-section-header">
+                                    <h3>Available Languages</h3>
+                                </div>
+                                
+                                <div class="settings-form">
+                                    <div class="language-list">
+                                        <div class="language-item">
+                                            <div class="language-info">
+                                                <div class="language-flag">
+                                                    <img src="../assets/images/flags/vn.png" alt="Vietnamese">
+                                                </div>
+                                                <div class="language-details">
+                                                    <h4>Vietnamese</h4>
+                                                    <p>Primary language</p>
+                                                </div>
+                                            </div>
+                                            <div class="language-actions">
+                                                <label class="switch">
+                                                    <input type="checkbox" checked disabled>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="language-item">
+                                            <div class="language-info">
+                                                <div class="language-flag">
+                                                    <img src="../assets/images/flags/us.png" alt="English">
+                                                </div>
+                                                <div class="language-details">
+                                                    <h4>English</h4>
+                                                    <p>80% translated</p>
+                                                </div>
+                                            </div>
+                                            <div class="language-actions">
+                                                <label class="switch">
+                                                    <input type="checkbox" checked>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="language-item">
+                                            <div class="language-info">
+                                                <div class="language-flag">
+                                                    <img src="../assets/images/flags/jp.png" alt="Japanese">
+                                                </div>
+                                                <div class="language-details">
+                                                    <h4>Japanese</h4>
+                                                    <p>45% translated</p>
+                                                </div>
+                                            </div>
+                                            <div class="language-actions">
+                                                <label class="switch">
+                                                    <input type="checkbox">
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="add-language">
+                                            <button class="add-language-btn">
+                                                <i class="fas fa-plus"></i> Add Language
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary">Reset Changes</button>
+                                <button type="button" class="btn-primary">Save Changes</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Method Settings -->
+                        <div class="settings-tab" id="payment-tab">
+                            <div class="settings-header">
+                                <h2>Payment Methods</h2>
+                                <p>Configure payment options for your customers</p>
+                            </div>
+                            
+                            <div class="settings-section">
+                                <div class="settings-section-header">
+                                    <h3>Available Payment Methods</h3>
+                                </div>
+                                
+                                <div class="settings-form">
+                                    <div class="payment-methods-list">
+                                        <div class="payment-method-item active">
+                                            <div class="payment-method-header">
+                                                <div class="payment-method-icon">
+                                                    <i class="fas fa-money-bill-wave"></i>
+                                                </div>
+                                                <div class="payment-method-info">
+                                                    <h4>Cash on Delivery (COD)</h4>
+                                                    <p>Pay with cash upon delivery</p>
+                                                </div>
+                                                <div class="payment-method-toggle">
+                                                    <label class="switch">
+                                                        <input type="checkbox" checked>
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                                                </div>
+                                            </div>
+                                            <div class="payment-method-details">
+                                                <div class="form-group">
+                                                    <label for="cod-title">Method Title</label>
+                                                    <input type="text" id="cod-title" value="Cash on Delivery">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="cod-description">Customer Description</label>
+                                                    <textarea id="cod-description" rows="2">Pay with cash upon delivery of your order.</textarea>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="cod-fee">Additional Fee</label>
+                                                    <input type="number" id="cod-fee" value="15000"> <span>₫</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="payment-method-item active">
+                                            <div class="payment-method-header">
+                                                <div class="payment-method-icon">
+                                                    <i class="fas fa-credit-card"></i>
+                                                </div>
+                                                <div class="payment-method-info">
+                                                    <h4>Bank Transfer</h4>
+                                                    <p>Pay via bank transfer</p>
+                                                </div>
+                                                <div class="payment-method-toggle">
+                                                    <label class="switch">
+                                                        <input type="checkbox" checked>
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                                                </div>
+                                            </div>
+                                            <div class="payment-method-details">
+                                                <div class="form-group">
+                                                    <label for="bank-title">Method Title</label>
+                                                    <input type="text" id="bank-title" value="Bank Transfer">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="bank-description">Customer Description</label>
+                                                    <textarea id="bank-description" rows="2">Make your payment directly into our bank account. Please use your Order ID as the payment reference.</textarea>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="bank-instructions">Bank Details</label>
+                                                    <textarea id="bank-instructions" rows="4">Bank: Vietcombank
+Account Name: Gundam UP&GO Company
+Account Number: 1234567890
+Branch: Ho Chi Minh City</textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="payment-method-item">
+                                            <div class="payment-method-header">
+                                                <div class="payment-method-icon">
+                                                    <img src="../assets/images/payment/momo.png" alt="MoMo">
+                                                </div>
+                                                <div class="payment-method-info">
+                                                    <h4>MoMo E-Wallet</h4>
+                                                    <p>Pay with MoMo e-wallet</p>
+                                                </div>
+                                                <div class="payment-method-toggle">
+                                                    <label class="switch">
+                                                        <input type="checkbox">
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                                                </div>
+                                            </div>
+                                            <div class="payment-method-details">
+                                                <div class="form-group">
+                                                    <label for="momo-title">Method Title</label>
+                                                    <input type="text" id="momo-title" value="MoMo E-Wallet">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="momo-description">Customer Description</label>
+                                                    <textarea id="momo-description" rows="2">Pay securely using MoMo e-wallet.</textarea>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="form-group">
+                                                        <label for="momo-partner-code">Partner Code</label>
+                                                        <input type="text" id="momo-partner-code" value="">
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="momo-access-key">Access Key</label>
+                                                        <input type="text" id="momo-access-key" value="">
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="momo-secret-key">Secret Key</label>
+                                                    <input type="password" id="momo-secret-key" value="">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="momo-environment">Environment</label>
+                                                    <select id="momo-environment">
+                                                        <option value="sandbox">Sandbox (Testing)</option>
+                                                        <option value="production">Production</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="payment-method-item">
+                                            <div class="payment-method-header">
+                                                <div class="payment-method-icon">
+                                                    <img src="../assets/images/payment/paypal.png" alt="PayPal">
+                                                </div>
+                                                <div class="payment-method-info">
+                                                    <h4>PayPal</h4>
+                                                    <p>Pay via PayPal</p>
+                                                </div>
+                                                <div class="payment-method-toggle">
+                                                    <label class="switch">
+                                                        <input type="checkbox">
+                                                        <span class="slider round"></span>
+                                                    </label>
+                                                    <button class="expand-btn"><i class="fas fa-chevron-down"></i></button>
+                                                </div>
+                                            </div>
+                                            <div class="payment-method-details">
+                                                <div class="form-group">
+                                                    <label for="paypal-title">Method Title</label>
+                                                    <input type="text" id="paypal-title" value="PayPal">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="paypal-description">Customer Description</label>
+                                                    <textarea id="paypal-description" rows="2">Pay via PayPal; you can pay with your credit card if you don't have a PayPal account.</textarea>
+                                                </div>
+                                                <div class="form-row">
+                                                    <div class="form-group">
+                                                        <label for="paypal-email">PayPal Email</label>
+                                                        <input type="email" id="paypal-email" value="">
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="paypal-client-id">Client ID</label>
+                                                        <input type="text" id="paypal-client-id" value="">
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="paypal-secret">Client Secret</label>
+                                                    <input type="password" id="paypal-secret" value="">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="paypal-mode">Mode</label>
+                                                    <select id="paypal-mode">
+                                                        <option value="sandbox">Sandbox (Testing)</option>
+                                                        <option value="live">Live</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="add-payment-method">
+                                            <button class="add-payment-btn">
+                                                <i class="fas fa-plus"></i> Add Payment Method
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary">Reset Changes</button>
+                                <button type="button" class="btn-primary">Save Changes</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Other tabs would be included here with their content -->
+                        <!-- This is a placeholder for the remaining tabs -->
+                        <div class="settings-tab" id="shipping-tab">
+                            <div class="settings-header">
+                                <h2>Shipping Settings</h2>
+                                <p>Configure shipping options and delivery methods</p>
+                            </div>
+                            <div class="placeholder-content">
+                                <i class="fas fa-truck"></i>
+                                <p>Shipping settings tab content will be implemented here.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-tab" id="tax-tab">
+                            <div class="settings-header">
+                                <h2>Tax Settings</h2>
+                                <p>Configure tax rates and calculation methods</p>
+                            </div>
+                            <div class="placeholder-content">
+                                <i class="fas fa-file-invoice"></i>
+                                <p>Tax settings tab content will be implemented here.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-tab" id="notifications-tab">
+                            <div class="settings-header">
+                                <h2>Notification Settings</h2>
+                                <p>Configure email and push notifications</p>
+                            </div>
+                            <div class="placeholder-content">
+                                <i class="fas fa-bell"></i>
+                                <p>Notifications settings tab content will be implemented here.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-tab" id="users-tab">
+                            <div class="settings-header">
+                                <h2>User Accounts</h2>
+                                <p>Manage admin users and permissions</p>
+                            </div>
+                            <div class="placeholder-content">
+                                <i class="fas fa-user-cog"></i>
+                                <p>User accounts tab content will be implemented here.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-tab" id="integrations-tab">
+                            <div class="settings-header">
+                                <h2>Integrations</h2>
+                                <p>Connect with external services and APIs</p>
+                            </div>
+                            <div class="placeholder-content">
+                                <i class="fas fa-plug"></i>
+                                <p>Integrations tab content will be implemented here.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-tab" id="backup-tab">
+                            <div class="settings-header">
+                                <h2>Backup & Import</h2>
+                                <p>Backup your data and import from other systems</p>
+                            </div>
+                            <div class="placeholder-content">
+                                <i class="fas fa-database"></i>
+                                <p>Backup and import tab content will be implemented here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast-notification" id="toastNotification">
+        <div class="toast-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="toast-content">
+            <div class="toast-title">Success</div>
+            <div class="toast-message">Settings successfully saved!</div>
+        </div>
+        <button class="toast-close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gundam UP&GO Admin | Orders</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/admin-orders.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../assets/js/admin-dashboard.js" defer></script>
+    <script src="../assets/js/admin-orders.js" defer></script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation (Same as Dashboard) -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="../assets/images/logo.png" alt="Gundam UP&GO" class="logo-img">
+                <span class="logo-text">UP&GO Admin</span>
+            </div>
+            
+            <div class="admin-info">
+                <img src="../assets/images/user.jpg" alt="Admin" class="admin-avatar">
+                <div class="admin-details">
+                    <h4 class="admin-name">Admin User</h4>
+                    <span class="admin-role">Administrator</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="admin-dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="orders.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="customers.html">
+                            <i class="fas fa-users"></i>
+                            <span>Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="categories.html">
+                            <i class="fas fa-tags"></i>
+                            <span>Categories</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="inventory.html">
+                            <i class="fas fa-warehouse"></i>
+                            <span>Inventory</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="reports.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header (Same as Dashboard) -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button id="toggle-sidebar" class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-container">
+                        <input type="text" placeholder="Search orders..." id="orderSearch">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                    <div class="date-display">
+                        <i class="fas fa-calendar"></i>
+                        <span id="current-date">May 18, 2025</span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Orders Page Content -->
+            <div class="orders-container">
+                <div class="page-header">
+                    <h1 class="page-title">Orders Management</h1>
+                    <div class="header-actions">
+                        <button class="export-btn" id="exportOrdersBtn">
+                            <i class="fas fa-download"></i> Export Orders
+                        </button>
+                        <button class="print-btn" id="printOrdersBtn">
+                            <i class="fas fa-print"></i> Print List
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Orders Summary Cards -->
+                <div class="order-summary-cards">
+                    <div class="summary-card">
+                        <div class="card-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Pending Orders</h3>
+                            <div class="card-value" id="pendingOrdersCount">12</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon processing">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Processing</h3>
+                            <div class="card-value" id="processingOrdersCount">8</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon shipped">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Shipped</h3>
+                            <div class="card-value" id="shippedOrdersCount">15</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon completed">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Completed</h3>
+                            <div class="card-value" id="completedOrdersCount">205</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="card-icon cancelled">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Cancelled</h3>
+                            <div class="card-value" id="cancelledOrdersCount">23</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Filter and Date Range -->
+                <div class="filter-container">
+                    <div class="filter-section">
+                        <div class="filter-group">
+                            <label for="statusFilter">Status:</label>
+                            <select id="statusFilter">
+                                <option value="">All Statuses</option>
+                                <option value="pending">Pending</option>
+                                <option value="processing">Processing</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="paymentFilter">Payment Method:</label>
+                            <select id="paymentFilter">
+                                <option value="">All Methods</option>
+                                <option value="cod">Cash on Delivery</option>
+                                <option value="credit">Credit Card</option>
+                                <option value="bank">Bank Transfer</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="paymentStatusFilter">Payment Status:</label>
+                            <select id="paymentStatusFilter">
+                                <option value="">All Statuses</option>
+                                <option value="paid">Paid</option>
+                                <option value="unpaid">Unpaid</option>
+                                <option value="refunded">Refunded</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="date-range-section">
+                        <div class="date-group">
+                            <label for="startDate">From:</label>
+                            <input type="date" id="startDate">
+                        </div>
+                        
+                        <div class="date-group">
+                            <label for="endDate">To:</label>
+                            <input type="date" id="endDate">
+                        </div>
+                        
+                        <button class="apply-date-btn" id="applyDateBtn">Apply</button>
+                        <button class="reset-date-btn" id="resetDateBtn">Reset</button>
+                    </div>
+                </div>
+                
+                <!-- Orders Table -->
+                <div class="orders-table-container">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th class="checkbox-column">
+                                    <input type="checkbox" id="selectAll">
+                                </th>
+                                <th class="order-id-column">Order ID</th>
+                                <th class="customer-column">Customer</th>
+                                <th class="date-column">Date</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Payment Method</th>
+                                <th>Payment Status</th>
+                                <th>Order Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- No Orders Message (hidden by default) -->
+                <div class="no-orders-message" id="noOrdersMessage" style="display: none;">
+                    <div class="message-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>No Orders Found</h3>
+                    <p>There are no orders matching your current filters.</p>
+                    <button class="reset-filters-btn" id="resetFiltersBtn">Reset Filters</button>
+                </div>
+                
+                <!-- Bulk Actions -->
+                <div class="bulk-actions-container">
+                    <div class="selected-count">0 orders selected</div>
+                    <div class="bulk-actions">
+                        <button class="bulk-action-btn update-status" id="bulkUpdateStatusBtn" disabled>
+                            <i class="fas fa-edit"></i> Update Status
+                        </button>
+                        <button class="bulk-action-btn print-orders" id="printSelectedBtn" disabled>
+                            <i class="fas fa-print"></i> Print Selected
+                        </button>
+                        <button class="bulk-action-btn export-orders" id="exportSelectedBtn" disabled>
+                            <i class="fas fa-file-export"></i> Export Selected
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination-container">
+                    <div class="items-per-page">
+                        <label for="itemsPerPage">Show:</label>
+                        <select id="itemsPerPage">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                    </div>
+                    
+                    <div class="pagination-controls">
+                        <button class="pagination-btn" id="prevPage" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="pagination-pages">
+                            <span id="currentPage">1</span> of <span id="totalPages">10</span>
+                        </div>
+                        <button class="pagination-btn" id="nextPage">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Order Details Modal -->
+    <div class="modal" id="orderDetailsModal">
+        <div class="modal-content order-details-content">
+            <div class="modal-header">
+                <h2>Order Details</h2>
+                <button class="close-modal" id="closeOrderDetailsBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="order-details-header">
+                    <div class="order-info">
+                        <h3>Order #<span id="modalOrderId">ORD-8901</span></h3>
+                        <p class="order-date">Date: <span id="modalOrderDate">May 18, 2025</span></p>
+                    </div>
+                    <div class="order-status">
+                        <span class="status-badge pending" id="modalOrderStatus">Pending</span>
+                    </div>
+                </div>
+                
+                <div class="order-details-sections">
+                    <div class="order-details-section">
+                        <h4>Customer Information</h4>
+                        <div class="customer-details" id="modalCustomerInfo">
+                            <p class="customer-name">Nguyễn Văn A</p>
+                            <p class="customer-email">example@email.com</p>
+                            <p class="customer-phone">0123456789</p>
+                        </div>
+                    </div>
+                    
+                    <div class="order-details-section">
+                        <h4>Shipping Address</h4>
+                        <div class="shipping-address" id="modalShippingAddress">
+                            <p>Nguyễn Văn A</p>
+                            <p>123 Đường ABC, Phường XYZ</p>
+                            <p>Quận 1, TP. Hồ Chí Minh</p>
+                            <p>Việt Nam</p>
+                        </div>
+                    </div>
+                    
+                    <div class="order-details-section">
+                        <h4>Payment Information</h4>
+                        <div class="payment-info" id="modalPaymentInfo">
+                            <p><strong>Method:</strong> <span id="modalPaymentMethod">Cash on Delivery</span></p>
+                            <p><strong>Status:</strong> <span id="modalPaymentStatus" class="payment-badge unpaid">Unpaid</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-items-section">
+                    <h4>Order Items</h4>
+                    <div class="order-items-table-container">
+                        <table class="order-items-table">
+                            <thead>
+                                <tr>
+                                    <th class="item-image">Product</th>
+                                    <th>Name</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modalOrderItems">
+                                <!-- Order items will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="order-summary-section">
+                    <div class="order-totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="modalSubtotal">3,600,000₫</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Shipping:</span>
+                            <span id="modalShipping">30,000₫</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Discount:</span>
+                            <span id="modalDiscount">0₫</span>
+                        </div>
+                        <div class="total-row total">
+                            <span>Total:</span>
+                            <span id="modalTotal">3,630,000₫</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-notes-section">
+                    <h4>Notes</h4>
+                    <div class="order-notes">
+                        <textarea id="orderNotes" placeholder="Add notes about this order..."></textarea>
+                        <button class="save-notes-btn" id="saveNotesBtn">Save Notes</button>
+                    </div>
+                </div>
+                
+                <div class="order-timeline-section">
+                    <h4>Order Timeline</h4>
+                    <div class="order-timeline" id="orderTimeline">
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h5>Order Placed</h5>
+                                <p class="timeline-date">May 18, 2025 - 10:30 AM</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h5>Payment Pending</h5>
+                                <p class="timeline-date">May 18, 2025 - 10:30 AM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-actions-section">
+                    <h4>Actions</h4>
+                    <div class="order-action-buttons">
+                        <div class="status-update">
+                            <select id="updateOrderStatus">
+                                <option value="">Update Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="processing">Processing</option>
+                                <option value="shipped">Shipped</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                            <button class="update-status-btn" id="updateStatusBtn">Update</button>
+                        </div>
+                        
+                        <div class="other-actions">
+                            <button class="invoice-btn" id="generateInvoiceBtn">
+                                <i class="fas fa-file-invoice"></i> Generate Invoice
+                            </button>
+                            <button class="print-btn" id="printOrderBtn">
+                                <i class="fas fa-print"></i> Print
+                            </button>
+                            <button class="email-btn" id="emailCustomerBtn">
+                                <i class="fas fa-envelope"></i> Email Customer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bulk Update Status Modal -->
+    <div class="modal" id="bulkStatusModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Order Status</h2>
+                <button class="close-modal" id="closeBulkStatusBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <p>Update status for <span id="bulkStatusCount">0</span> selected orders:</p>
+                
+                <div class="form-group">
+                    <label for="bulkStatus">New Status</label>
+                    <select id="bulkStatus">
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notifyCustomers">
+                        <input type="checkbox" id="notifyCustomers" checked>
+                        Notify customers via email
+                    </label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" id="cancelBulkStatusBtn" class="btn-secondary">Cancel</button>
+                    <button type="button" id="saveBulkStatusBtn" class="btn-primary">Update Status</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast-notification" id="toastNotification">
+        <div class="toast-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="toast-content">
+            <div class="toast-title">Success</div>
+            <div class="toast-message">Status updated successfully!</div>
+        </div>
+        <button class="toast-close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+</body>
+</html>

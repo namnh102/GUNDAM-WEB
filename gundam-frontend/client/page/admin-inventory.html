@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gundam UP&GO Admin | Inventory Management</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/admin-inventory.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../assets/js/admin-dashboard.js" defer></script>
+    <script src="../assets/js/admin-inventory.js" defer></script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation (Same as Dashboard) -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="../assets/images/logo.png" alt="Gundam UP&GO" class="logo-img">
+                <span class="logo-text">UP&GO Admin</span>
+            </div>
+            
+            <div class="admin-info">
+                <img src="../assets/images/user.jpg" alt="Admin" class="admin-avatar">
+                <div class="admin-details">
+                    <h4 class="admin-name">Admin User</h4>
+                    <span class="admin-role">Administrator</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="admin-dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="admin-products.html">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="admin-orders.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="admin-customers.html">
+                            <i class="fas fa-users"></i>
+                            <span>Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="admin-categories.html">
+                            <i class="fas fa-tags"></i>
+                            <span>Categories</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="admin-inventory.html">
+                            <i class="fas fa-warehouse"></i>
+                            <span>Inventory</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="reports.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header (Same as Dashboard) -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button id="toggle-sidebar" class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-container">
+                        <input type="text" placeholder="Search inventory...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                    <div class="date-display">
+                        <i class="fas fa-calendar"></i>
+                        <span id="current-date">May 18, 2025</span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Inventory Page Content -->
+            <div class="inventory-container">
+                <div class="page-header">
+                    <h1 class="page-title">Inventory Management</h1>
+                    <div class="page-actions">
+                        <button class="action-btn" id="exportInventoryBtn">
+                            <i class="fas fa-file-export"></i> Export
+                        </button>
+                        <button class="action-btn" id="printInventoryBtn">
+                            <i class="fas fa-print"></i> Print
+                        </button>
+                        <button class="primary-btn" id="addStockBtn">
+                            <i class="fas fa-plus"></i> Add Stock
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Inventory Summary Cards -->
+                <div class="inventory-summary">
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                        <div class="summary-info">
+                            <h3>Total Products</h3>
+                            <div class="summary-value" id="totalProducts">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-icon">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <div class="summary-info">
+                            <h3>In Stock Products</h3>
+                            <div class="summary-value" id="inStockProducts">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-icon warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="summary-info">
+                            <h3>Low Stock Products</h3>
+                            <div class="summary-value" id="lowStockProducts">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-icon danger">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="summary-info">
+                            <h3>Out of Stock Products</h3>
+                            <div class="summary-value" id="outOfStockProducts">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Inventory Tabs -->
+                <div class="inventory-tabs">
+                    <div class="tab-header">
+                        <button class="tab-btn active" data-tab="current-inventory">Current Inventory</button>
+                        <button class="tab-btn" data-tab="inventory-history">Inventory History</button>
+                        <button class="tab-btn" data-tab="reorder-settings">Reorder Settings</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <!-- Current Inventory Tab -->
+                        <div class="tab-pane active" id="current-inventory">
+                            <!-- Filter Options -->
+                            <div class="filter-section">
+                                <div class="filters">
+                                    <div class="filter-group">
+                                        <label for="categoryFilter">Category:</label>
+                                        <select id="categoryFilter">
+                                            <option value="">All Categories</option>
+                                            <option value="PG">Perfect Grade</option>
+                                            <option value="MG">Master Grade</option>
+                                            <option value="RG">Real Grade</option>
+                                            <option value="HG">High Grade</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="filter-group">
+                                        <label for="stockFilter">Stock Status:</label>
+                                        <select id="stockFilter">
+                                            <option value="">All Status</option>
+                                            <option value="in-stock">In Stock</option>
+                                            <option value="low-stock">Low Stock</option>
+                                            <option value="out-of-stock">Out of Stock</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="view-options">
+                                    <button class="view-btn active" data-view="table">
+                                        <i class="fas fa-list"></i>
+                                    </button>
+                                    <button class="view-btn" data-view="grid">
+                                        <i class="fas fa-th-large"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Inventory Table View -->
+                            <div class="inventory-view table-view active">
+                                <div class="inventory-table-container">
+                                    <table class="inventory-table">
+                                        <thead>
+                                            <tr>
+                                                <th class="image-column">Image</th>
+                                                <th class="product-column">Product</th>
+                                                <th>SKU</th>
+                                                <th>Category</th>
+                                                <th>Stock</th>
+                                                <th>Reorder Point</th>
+                                                <th>Status</th>
+                                                <th>Last Updated</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="inventoryTableBody">
+                                            <!-- Inventory data will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <!-- Pagination -->
+                                <div class="pagination-container">
+                                    <div class="items-per-page">
+                                        <label for="itemsPerPage">Show:</label>
+                                        <select id="itemsPerPage">
+                                            <option value="10">10</option>
+                                            <option value="25">25</option>
+                                            <option value="50">50</option>
+                                            <option value="100">100</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="pagination-controls">
+                                        <button class="pagination-btn" id="prevPage" disabled>
+                                            <i class="fas fa-chevron-left"></i>
+                                        </button>
+                                        <div class="pagination-pages">
+                                            <span id="currentPage">1</span> of <span id="totalPages">1</span>
+                                        </div>
+                                        <button class="pagination-btn" id="nextPage">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Inventory Grid View -->
+                            <div class="inventory-view grid-view">
+                                <div class="inventory-grid" id="inventoryGrid">
+                                    <!-- Inventory grid items will be loaded here -->
+                                </div>
+                                
+                                <!-- Pagination (same as table view) -->
+                                <div class="pagination-container">
+                                    <div class="items-per-page">
+                                        <label for="gridItemsPerPage">Show:</label>
+                                        <select id="gridItemsPerPage">
+                                            <option value="12">12</option>
+                                            <option value="24">24</option>
+                                            <option value="36">36</option>
+                                            <option value="48">48</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="pagination-controls">
+                                        <button class="pagination-btn" id="gridPrevPage" disabled>
+                                            <i class="fas fa-chevron-left"></i>
+                                        </button>
+                                        <div class="pagination-pages">
+                                            <span id="gridCurrentPage">1</span> of <span id="gridTotalPages">1</span>
+                                        </div>
+                                        <button class="pagination-btn" id="gridNextPage">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Inventory History Tab -->
+                        <div class="tab-pane" id="inventory-history">
+                            <!-- Date Range Picker -->
+                            <div class="date-range-picker">
+                                <div class="date-inputs">
+                                    <div class="date-group">
+                                        <label for="startDate">Start Date:</label>
+                                        <input type="date" id="startDate">
+                                    </div>
+                                    
+                                    <div class="date-group">
+                                        <label for="endDate">End Date:</label>
+                                        <input type="date" id="endDate">
+                                    </div>
+                                </div>
+                                
+                                <div class="date-presets">
+                                    <button class="date-preset-btn" data-range="today">Today</button>
+                                    <button class="date-preset-btn" data-range="yesterday">Yesterday</button>
+                                    <button class="date-preset-btn" data-range="7days">Last 7 Days</button>
+                                    <button class="date-preset-btn" data-range="30days">Last 30 Days</button>
+                                    <button class="date-preset-btn" data-range="thismonth">This Month</button>
+                                    <button class="date-preset-btn" data-range="lastmonth">Last Month</button>
+                                    <button class="date-preset-btn" data-range="apply">Apply</button>
+                                </div>
+                            </div>
+                            
+                            <!-- History Filters -->
+                            <div class="history-filters">
+                                <div class="filter-group">
+                                    <label for="actionFilter">Action Type:</label>
+                                    <select id="actionFilter">
+                                        <option value="">All Actions</option>
+                                        <option value="stock-in">Stock In</option>
+                                        <option value="stock-out">Stock Out</option>
+                                        <option value="adjustment">Adjustment</option>
+                                        <option value="return">Return</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="filter-group">
+                                    <label for="productFilter">Product:</label>
+                                    <select id="productFilter">
+                                        <option value="">All Products</option>
+                                        <!-- Products will be loaded dynamically -->
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- History Table -->
+                            <div class="history-table-container">
+                                <table class="history-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date & Time</th>
+                                            <th>Product</th>
+                                            <th>Action</th>
+                                            <th>Quantity</th>
+                                            <th>Previous Stock</th>
+                                            <th>Current Stock</th>
+                                            <th>Reference</th>
+                                            <th>User</th>
+                                            <th>Notes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="historyTableBody">
+                                        <!-- History data will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <!-- History Pagination -->
+                            <div class="pagination-container">
+                                <div class="items-per-page">
+                                    <label for="historyItemsPerPage">Show:</label>
+                                    <select id="historyItemsPerPage">
+                                        <option value="10">10</option>
+                                        <option value="25">25</option>
+                                        <option value="50">50</option>
+                                        <option value="100">100</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="pagination-controls">
+                                    <button class="pagination-btn" id="historyPrevPage" disabled>
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <div class="pagination-pages">
+                                        <span id="historyCurrentPage">1</span> of <span id="historyTotalPages">1</span>
+                                    </div>
+                                    <button class="pagination-btn" id="historyNextPage">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Reorder Settings Tab -->
+                        <div class="tab-pane" id="reorder-settings">
+                            <div class="settings-card">
+                                <div class="settings-header">
+                                    <h3>Automatic Reorder Settings</h3>
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="autoReorderToggle" class="toggle-input">
+                                        <label for="autoReorderToggle" class="toggle-label"></label>
+                                    </div>
+                                </div>
+                                
+                                <div class="settings-form">
+                                    <div class="settings-row">
+                                        <div class="settings-group">
+                                            <label for="defaultReorderPoint">Default Reorder Point:</label>
+                                            <div class="input-with-buttons">
+                                                <button class="input-btn minus-btn">
+                                                    <i class="fas fa-minus"></i>
+                                                </button>
+                                                <input type="number" id="defaultReorderPoint" value="5" min="1">
+                                                <button class="input-btn plus-btn">
+                                                    <i class="fas fa-plus"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="settings-group">
+                                            <label for="reorderQuantity">Default Reorder Quantity:</label>
+                                            <div class="input-with-buttons">
+                                                <button class="input-btn minus-btn">
+                                                    <i class="fas fa-minus"></i>
+                                                </button>
+                                                <input type="number" id="reorderQuantity" value="10" min="1">
+                                                <button class="input-btn plus-btn">
+                                                    <i class="fas fa-plus"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="settings-row">
+                                        <div class="settings-group">
+                                            <label for="notificationThreshold">Notification Threshold:</label>
+                                            <select id="notificationThreshold">
+                                                <option value="all">All Products</option>
+                                                <option value="critical" selected>Critical Products Only</option>
+                                                <option value="none">No Notifications</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="settings-group">
+                                            <label for="notificationMethod">Notification Method:</label>
+                                            <select id="notificationMethod">
+                                                <option value="dashboard">Dashboard Only</option>
+                                                <option value="email" selected>Email</option>
+                                                <option value="both">Dashboard & Email</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="settings-actions">
+                                        <button class="save-settings-btn" id="saveGlobalSettings">
+                                            Save Global Settings
+                                        </button>
+                                        <button class="apply-all-btn" id="applyToAllProducts">
+                                            Apply to All Products
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Product-specific Reorder Settings -->
+                            <div class="product-reorder-settings">
+                                <div class="settings-header">
+                                    <h3>Product-specific Reorder Settings</h3>
+                                </div>
+                                
+                                <div class="search-filter-container">
+                                    <div class="search-box">
+                                        <input type="text" id="reorderSearchInput" placeholder="Search products...">
+                                        <button class="search-btn">
+                                            <i class="fas fa-search"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="filter-group">
+                                        <label for="reorderCategoryFilter">Category:</label>
+                                        <select id="reorderCategoryFilter">
+                                            <option value="">All Categories</option>
+                                            <option value="PG">Perfect Grade</option>
+                                            <option value="MG">Master Grade</option>
+                                            <option value="RG">Real Grade</option>
+                                            <option value="HG">High Grade</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <!-- Product Reorder Table -->
+                                <div class="reorder-table-container">
+                                    <table class="reorder-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Product</th>
+                                                <th>Category</th>
+                                                <th>Current Stock</th>
+                                                <th>Reorder Point</th>
+                                                <th>Reorder Quantity</th>
+                                                <th>Auto Reorder</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="reorderTableBody">
+                                            <!-- Product reorder data will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <!-- Reorder Settings Pagination -->
+                                <div class="pagination-container">
+                                    <div class="items-per-page">
+                                        <label for="reorderItemsPerPage">Show:</label>
+                                        <select id="reorderItemsPerPage">
+                                            <option value="10">10</option>
+                                            <option value="25">25</option>
+                                            <option value="50">50</option>
+                                            <option value="100">100</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="pagination-controls">
+                                        <button class="pagination-btn" id="reorderPrevPage" disabled>
+                                            <i class="fas fa-chevron-left"></i>
+                                        </button>
+                                        <div class="pagination-pages">
+                                            <span id="reorderCurrentPage">1</span> of <span id="reorderTotalPages">1</span>
+                                        </div>
+                                        <button class="pagination-btn" id="reorderNextPage">
+                                            <i class="fas fa-chevron-right"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Add Stock Modal -->
+    <div class="modal" id="addStockModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Stock</h2>
+                <button class="close-modal" id="closeAddStockModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="addStockForm">
+                    <div class="form-group">
+                        <label for="stockProduct">Product*</label>
+                        <select id="stockProduct" required>
+                            <option value="">Select Product</option>
+                            <!-- Products will be loaded dynamically -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stockActionType">Action Type*</label>
+                            <select id="stockActionType" required>
+                                <option value="stock-in">Stock In</option>
+                                <option value="stock-out">Stock Out</option>
+                                <option value="adjustment">Adjustment</option>
+                                <option value="return">Return</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="stockQuantity">Quantity*</label>
+                            <input type="number" id="stockQuantity" min="1" value="1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="stockReference">Reference</label>
+                        <input type="text" id="stockReference" placeholder="e.g., Order #12345, Supplier Invoice, etc.">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="stockNotes">Notes</label>
+                        <textarea id="stockNotes" rows="3" placeholder="Add any additional information about this stock action..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="cancelAddStock" class="btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Update Stock Modal -->
+    <div class="modal" id="updateStockModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Stock</h2>
+                <button class="close-modal" id="closeUpdateStockModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="product-info">
+                    <div class="product-image">
+                        <img id="updateProductImage" src="" alt="Product">
+                    </div>
+                    <div class="product-details">
+                        <h3 id="updateProductName">Product Name</h3>
+                        <div class="product-meta">
+                            <span id="updateProductCategory">Category</span>
+                            <span id="updateProductSKU">SKU: 123456</span>
+                        </div>
+                        <div class="stock-info">
+                            <div class="current-stock">
+                                <span>Current Stock:</span>
+                                <span id="updateCurrentStock">10</span>
+                            </div>
+                            <div class="reorder-point">
+                                <span>Reorder Point:</span>
+                                <span id="updateReorderPoint">5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <form id="updateStockForm">
+                    <input type="hidden" id="updateProductId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="updateStockActionType">Action Type*</label>
+                            <select id="updateStockActionType" required>
+                                <option value="stock-in">Stock In</option>
+                                <option value="stock-out">Stock Out</option>
+                                <option value="adjustment">Adjustment</option>
+                                <option value="return">Return</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="updateStockQuantity">Quantity*</label>
+                            <input type="number" id="updateStockQuantity" min="1" value="1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="updateReorderPointValue">Reorder Point</label>
+                        <input type="number" id="updateReorderPointValue" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="updateStockReference">Reference</label>
+                        <input type="text" id="updateStockReference" placeholder="e.g., Order #12345, Supplier Invoice, etc.">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="updateStockNotes">Notes</label>
+                        <textarea id="updateStockNotes" rows="3" placeholder="Add any additional information about this stock action..."></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="cancelUpdateStock" class="btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">Update Stock</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast-notification" id="toastNotification">
+        <div class="toast-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="toast-content">
+            <div class="toast-title">Success</div>
+            <div class="toast-message">Stock updated successfully!</div>
+        </div>
+        <button class="toast-close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+</body>
+</html>

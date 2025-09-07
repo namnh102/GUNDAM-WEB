@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gundam UP&GO Admin | Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../assets/js/admin-dashboard.js" defer></script>
+</head>
+<body>
+<div class="admin-container">
+        <!-- Sidebar Navigation (Same as Dashboard) -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="../assets/images/logo.png" alt="Gundam UP&GO" class="logo-img">
+                <span class="logo-text">UP&GO Admin</span>
+            </div>
+            
+            <div class="admin-info">
+                <img src="../assets/images/user.jpg" alt="Admin" class="admin-avatar">
+                <div class="admin-details">
+                    <h4 class="admin-name">Admin User</h4>
+                    <span class="admin-role">Administrator</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="admin-dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="admin-products.html">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="admin-orders.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="admin-customers.html">
+                            <i class="fas fa-users"></i>
+                            <span>Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="admin-categories.html">
+                            <i class="fas fa-tags"></i>
+                            <span>Categories</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="admin-inventory.html">
+                            <i class="fas fa-warehouse"></i>
+                            <span>Inventory</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="reports.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button id="toggle-sidebar" class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-container">
+                        <input type="text" placeholder="Search...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                    <div class="date-display">
+                        <i class="fas fa-calendar"></i>
+                        <span id="current-date">May 18, 2025</span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Content -->
+            <div class="dashboard-container">
+                <h1 class="page-title">Dashboard</h1>
+                
+                <!-- Stats Cards -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-card-content">
+                            <h3>Total Orders</h3>
+                            <div class="stat-value">256</div>
+                            <div class="stat-change positive">+12% <span>vs last month</span></div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-content">
+                            <h3>Total Revenue</h3>
+                            <div class="stat-value">256,540,000₫</div>
+                            <div class="stat-change positive">+18% <span>vs last month</span></div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-content">
+                            <h3>Total Customers</h3>
+                            <div class="stat-value">1,235</div>
+                            <div class="stat-change positive">+5% <span>vs last month</span></div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-content">
+                            <h3>Conversion Rate</h3>
+                            <div class="stat-value">3.2%</div>
+                            <div class="stat-change negative">-0.5% <span>vs last month</span></div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-container sales-chart">
+                        <div class="chart-header">
+                            <h3>Monthly Sales</h3>
+                            <div class="chart-actions">
+                                <select id="salesChartYear">
+                                    <option value="2025">2025</option>
+                                    <option value="2024">2024</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="monthlySalesChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container product-chart">
+                        <div class="chart-header">
+                            <h3>Top Products</h3>
+                            <div class="chart-actions">
+                                <select id="productChartPeriod">
+                                    <option value="month">This Month</option>
+                                    <option value="quarter">This Quarter</option>
+                                    <option value="year">This Year</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="topProductsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Orders and Activities -->
+                <div class="data-tables-section">
+                    <div class="recent-orders data-table">
+                        <div class="table-header">
+                            <h3>Recent Orders</h3>
+                            <a href="orders.html" class="view-all">View All</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#ORD-8901</td>
+                                        <td>Nguyễn Văn A</td>
+                                        <td>18 May, 2025</td>
+                                        <td>3,600,000₫</td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-8900</td>
+                                        <td>Trần Thị B</td>
+                                        <td>17 May, 2025</td>
+                                        <td>4,200,000₫</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-8899</td>
+                                        <td>Lê Minh C</td>
+                                        <td>17 May, 2025</td>
+                                        <td>2,800,000₫</td>
+                                        <td><span class="status-badge processing">Processing</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-8898</td>
+                                        <td>Phạm Thu D</td>
+                                        <td>16 May, 2025</td>
+                                        <td>8,500,000₫</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-8897</td>
+                                        <td>Hoàng Văn E</td>
+                                        <td>16 May, 2025</td>
+                                        <td>1,500,000₫</td>
+                                        <td><span class="status-badge cancelled">Cancelled</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="low-stock data-table">
+                        <div class="table-header">
+                            <h3>Low Stock Products</h3>
+                            <a href="inventory.html" class="view-all">View All</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Current Stock</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>MG 1/100 GUNDAM BARBATOS</td>
+                                        <td>MG</td>
+                                        <td>3</td>
+                                        <td><span class="stock-badge low">Low Stock</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>PG 1/60 RX-78-2 GUNDAM</td>
+                                        <td>PG</td>
+                                        <td>2</td>
+                                        <td><span class="stock-badge low">Low Stock</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>RG 1/144 UNICORN GUNDAM</td>
+                                        <td>RG</td>
+                                        <td>0</td>
+                                        <td><span class="stock-badge out">Out of Stock</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>HG 1/144 GUNDAM AERIAL</td>
+                                        <td>HG</td>
+                                        <td>4</td>
+                                        <td><span class="stock-badge low">Low Stock</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Notification Panel (Hidden by default) -->
+    <div class="notification-panel">
+        <div class="notification-header">
+            <h3>Notifications</h3>
+            <button class="close-notifications">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notification-list">
+            <div class="notification-item unread">
+                <div class="notification-icon order">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">New Order Received</div>
+                    <div class="notification-text">Order #ORD-8901 from Nguyễn Văn A</div>
+                    <div class="notification-time">Just now</div>
+                </div>
+            </div>
+            <div class="notification-item unread">
+                <div class="notification-icon stock">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">Low Stock Alert</div>
+                    <div class="notification-text">RG 1/144 UNICORN GUNDAM is out of stock</div>
+                    <div class="notification-time">2 hours ago</div>
+                </div>
+            </div>
+            <div class="notification-item">
+                <div class="notification-icon user">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">New User Registration</div>
+                    <div class="notification-text">User Trần Văn F has registered</div>
+                    <div class="notification-time">Yesterday</div>
+                </div>
+            </div>
+        </div>
+        <div class="notification-footer">
+            <a href="notifications.html">View All Notifications</a>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</body>
+</html>

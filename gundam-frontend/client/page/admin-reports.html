@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gundam UP&GO Admin | Reports</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="../assets/css/admin-reports.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="../assets/js/admin-dashboard.js" defer></script>
+    <script src="../assets/js/admin-reports.js" defer></script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation (Same as Dashboard) -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="../assets/images/logo.png" alt="Gundam UP&GO" class="logo-img">
+                <span class="logo-text">UP&GO Admin</span>
+            </div>
+            
+            <div class="admin-info">
+                <img src="../assets/images/user.jpg" alt="Admin" class="admin-avatar">
+                <div class="admin-details">
+                    <h4 class="admin-name">Admin User</h4>
+                    <span class="admin-role">Administrator</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item">
+                        <a href="index.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="products.html">
+                            <i class="fas fa-box"></i>
+                            <span>Products</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="orders.html">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="customers.html">
+                            <i class="fas fa-users"></i>
+                            <span>Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="categories.html">
+                            <i class="fas fa-tags"></i>
+                            <span>Categories</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="inventory.html">
+                            <i class="fas fa-warehouse"></i>
+                            <span>Inventory</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="reports.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header (Same as Dashboard) -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button id="toggle-sidebar" class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-container">
+                        <input type="text" placeholder="Search reports...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </div>
+                    <div class="date-display">
+                        <i class="fas fa-calendar"></i>
+                        <span id="current-date">May 18, 2025</span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Reports Page Content -->
+            <div class="reports-container">
+                <div class="page-header">
+                    <h1 class="page-title">Reports & Analytics</h1>
+                    <div class="header-actions">
+                        <div class="date-range-picker">
+                            <div class="date-range-label">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span id="selected-date-range">Last 30 Days</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="date-range-dropdown">
+                                <div class="date-range-option" data-range="7">Last 7 Days</div>
+                                <div class="date-range-option" data-range="30">Last 30 Days</div>
+                                <div class="date-range-option" data-range="90">Last 90 Days</div>
+                                <div class="date-range-option" data-range="365">Last Year</div>
+                                <div class="date-range-option custom" data-range="custom">Custom Range</div>
+                                <div class="custom-date-picker">
+                                    <div class="date-inputs">
+                                        <div class="date-input-group">
+                                            <label>From</label>
+                                            <input type="date" id="date-from">
+                                        </div>
+                                        <div class="date-input-group">
+                                            <label>To</label>
+                                            <input type="date" id="date-to">
+                                        </div>
+                                    </div>
+                                    <button id="apply-date-range" class="btn-primary">Apply</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="export-dropdown">
+                            <button class="export-btn">
+                                <i class="fas fa-download"></i>
+                                <span>Export</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="export-options">
+                                <div class="export-option" data-type="pdf">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <span>Export as PDF</span>
+                                </div>
+                                <div class="export-option" data-type="excel">
+                                    <i class="fas fa-file-excel"></i>
+                                    <span>Export as Excel</span>
+                                </div>
+                                <div class="export-option" data-type="csv">
+                                    <i class="fas fa-file-csv"></i>
+                                    <span>Export as CSV</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Report Navigation Tabs -->
+                <div class="report-tabs">
+                    <div class="tab active" data-tab="sales">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>Sales</span>
+                    </div>
+                    <div class="tab" data-tab="products">
+                        <i class="fas fa-box"></i>
+                        <span>Products</span>
+                    </div>
+                    <div class="tab" data-tab="customers">
+                        <i class="fas fa-users"></i>
+                        <span>Customers</span>
+                    </div>
+                    <div class="tab" data-tab="inventory">
+                        <i class="fas fa-warehouse"></i>
+                        <span>Inventory</span>
+                    </div>
+                    <div class="tab" data-tab="marketing">
+                        <i class="fas fa-bullhorn"></i>
+                        <span>Marketing</span>
+                    </div>
+                </div>
+                
+                <!-- Sales Reports Tab Content -->
+                <div class="report-content active" id="sales-content">
+                    <!-- Key Metrics Cards -->
+                    <div class="metric-cards">
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="metric-data">
+                                <h3>Total Orders</h3>
+                                <div class="metric-value">1,254</div>
+                                <div class="metric-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>12.5%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="metric-data">
+                                <h3>Total Revenue</h3>
+                                <div class="metric-value">2,120,500,000₫</div>
+                                <div class="metric-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>18.2%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-receipt"></i>
+                            </div>
+                            <div class="metric-data">
+                                <h3>Average Order Value</h3>
+                                <div class="metric-value">1,690,000₫</div>
+                                <div class="metric-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>5.1%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-undo-alt"></i>
+                            </div>
+                            <div class="metric-data">
+                                <h3>Return Rate</h3>
+                                <div class="metric-value">2.4%</div>
+                                <div class="metric-change negative">
+                                    <i class="fas fa-arrow-down"></i>
+                                    <span>0.8%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sales Trends Chart -->
+                    <div class="report-card sales-trend-chart">
+                        <div class="report-card-header">
+                            <h3>Sales Trends</h3>
+                            <div class="card-actions">
+                                <div class="view-toggle">
+                                    <div class="toggle-option active" data-view="daily">Daily</div>
+                                    <div class="toggle-option" data-view="weekly">Weekly</div>
+                                    <div class="toggle-option" data-view="monthly">Monthly</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="report-card-body">
+                            <canvas id="salesTrendChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Sales by Category & Top Products -->
+                    <div class="report-row">
+                        <div class="report-card sales-category">
+                            <div class="report-card-header">
+                                <h3>Sales by Category</h3>
+                            </div>
+                            <div class="report-card-body">
+                                <canvas id="salesCategoryChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="report-card top-products">
+                            <div class="report-card-header">
+                                <h3>Top Selling Products</h3>
+                                <div class="card-actions">
+                                    <select id="topProductsFilter">
+                                        <option value="revenue">By Revenue</option>
+                                        <option value="quantity">By Quantity</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="report-card-body">
+                                <div class="top-products-list">
+                                    <div class="top-product-item">
+                                        <div class="product-rank">1</div>
+                                        <div class="product-info">
+                                            <img src="../assets/images/mohinh1.jpg" alt="MG RX-78-2" class="product-image">
+                                            <div class="product-details">
+                                                <h4>MG 1/100 RX-78-2 GUNDAM</h4>
+                                                <span class="product-category">MG</span>
+                                            </div>
+                                        </div>
+                                        <div class="product-sales">
+                                            <div class="sales-value">186,000,000₫</div>
+                                            <div class="sales-quantity">58 Units</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="top-product-item">
+                                        <div class="product-rank">2</div>
+                                        <div class="product-info">
+                                            <img src="../assets/images/mohinh7.jpg" alt="MG BARBATOS" class="product-image">
+                                            <div class="product-details">
+                                                <h4>MG 1/100 GUNDAM BARBATOS</h4>
+                                                <span class="product-category">MG</span>
+                                            </div>
+                                        </div>
+                                        <div class="product-sales">
+                                            <div class="sales-value">162,000,000₫</div>
+                                            <div class="sales-quantity">45 Units</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="top-product-item">
+                                        <div class="product-rank">3</div>
+                                        <div class="product-info">
+                                            <img src="../assets/images/mohinh6.jpg" alt="RG UNICORN" class="product-image">
+                                            <div class="product-details">
+                                                <h4>RG 1/144 UNICORN GUNDAM</h4>
+                                                <span class="product-category">RG</span>
+                                            </div>
+                                        </div>
+                                        <div class="product-sales">
+                                            <div class="sales-value">150,000,000₫</div>
+                                            <div class="sales-quantity">50 Units</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="top-product-item">
+                                        <div class="product-rank">4</div>
+                                        <div class="product-info">
+                                            <img src="../assets/images/mohinh5.jpg" alt="MG WING ZERO" class="product-image">
+                                            <div class="product-details">
+                                                <h4>MG 1/100 WING ZERO CUSTOM</h4>
+                                                <span class="product-category">MG</span>
+                                            </div>
+                                        </div>
+                                        <div class="product-sales">
+                                            <div class="sales-value">126,000,000₫</div>
+                                            <div class="sales-quantity">30 Units</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="top-product-item">
+                                        <div class="product-rank">5</div>
+                                        <div class="product-info">
+                                            <img src="../assets/images/mohinh4.jpg" alt="PG RX-78-2" class="product-image">
+                                            <div class="product-details">
+                                                <h4>PG 1/60 RX-78-2 GUNDAM</h4>
+                                                <span class="product-category">PG</span>
+                                            </div>
+                                        </div>
+                                        <div class="product-sales">
+                                            <div class="sales-value">102,000,000₫</div>
+                                            <div class="sales-quantity">12 Units</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sales by Region & Payment Methods -->
+                    <div class="report-row">
+                        <div class="report-card sales-map">
+                            <div class="report-card-header">
+                                <h3>Sales by Region</h3>
+                            </div>
+                            <div class="report-card-body map-container">
+                                <div class="vietnam-map" id="vietnamMap"></div>
+                                <div class="region-list">
+                                    <div class="region-item">
+                                        <div class="region-name">Hồ Chí Minh City</div>
+                                        <div class="region-bar">
+                                            <div class="region-progress" style="width: 85%;"></div>
+                                        </div>
+                                        <div class="region-value">850,000,000₫</div>
+                                    </div>
+                                    <div class="region-item">
+                                        <div class="region-name">Hanoi</div>
+                                        <div class="region-bar">
+                                            <div class="region-progress" style="width: 65%;"></div>
+                                        </div>
+                                        <div class="region-value">650,000,000₫</div>
+                                    </div>
+                                    <div class="region-item">
+                                        <div class="region-name">Da Nang</div>
+                                        <div class="region-bar">
+                                            <div class="region-progress" style="width: 35%;"></div>
+                                        </div>
+                                        <div class="region-value">350,000,000₫</div>
+                                    </div>
+                                    <div class="region-item">
+                                        <div class="region-name">Can Tho</div>
+                                        <div class="region-bar">
+                                            <div class="region-progress" style="width: 15%;"></div>
+                                        </div>
+                                        <div class="region-value">150,000,000₫</div>
+                                    </div>
+                                    <div class="region-item">
+                                        <div class="region-name">Hai Phong</div>
+                                        <div class="region-bar">
+                                            <div class="region-progress" style="width: 12%;"></div>
+                                        </div>
+                                        <div class="region-value">120,000,000₫</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="report-card payment-methods">
+                            <div class="report-card-header">
+                                <h3>Payment Methods</h3>
+                            </div>
+                            <div class="report-card-body">
+                                <canvas id="paymentMethodsChart"></canvas>
+                                <div class="payment-details">
+                                    <div class="payment-item">
+                                        <div class="payment-color" style="background-color: #FF0048;"></div>
+                                        <div class="payment-name">Momo</div>
+                                        <div class="payment-value">45%</div>
+                                    </div>
+                                    <div class="payment-item">
+                                        <div class="payment-color" style="background-color: #ff4d7d;"></div>
+                                        <div class="payment-name">VNPay</div>
+                                        <div class="payment-value">25%</div>
+                                    </div>
+                                    <div class="payment-item">
+                                        <div class="payment-color" style="background-color: #ff7095;"></div>
+                                        <div class="payment-name">Cash on Delivery</div>
+                                        <div class="payment-value">15%</div>
+                                    </div>
+                                    <div class="payment-item">
+                                        <div class="payment-color" style="background-color: #ff94b1;"></div>
+                                        <div class="payment-name">Bank Transfer</div>
+                                        <div class="payment-value">10%</div>
+                                    </div>
+                                    <div class="payment-item">
+                                        <div class="payment-color" style="background-color: #ffb7ca;"></div>
+                                        <div class="payment-name">Credit Card</div>
+                                        <div class="payment-value">5%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Transactions -->
+                    <div class="report-card recent-transactions">
+                        <div class="report-card-header">
+                            <h3>Recent Transactions</h3>
+                            <div class="card-actions">
+                                <a href="orders.html" class="view-all-link">View All</a>
+                            </div>
+                        </div>
+                        <div class="report-card-body">
+                            <table class="transactions-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Products</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Payment</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#ORD-8901</td>
+                                        <td>Nguyễn Văn A</td>
+                                        <td>18 May, 2025</td>
+                                        <td>2 items</td>
+                                        <td>3,600,000₫</td>
+                                        <td><span class="status-badge pending">Pending</span></td>
+                                        <td>Momo</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-8900</td>
+                                        <td>Trần Thị B</td>
+                                        <td>17 May, 2025</td>
+                                        <td>3 items</td>
+                                        <td>4,200,000₫</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                        <td>VNPay</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-8899</td>
+                                        <td>Lê Minh C</td>
+                                        <td>17 May, 2025</td>
+                                        <td>1 item</td>
+                                        <td>2,800,000₫</td>
+                                        <td><span class="status-badge processing">Processing</span></td>
+                                        <td>Bank Transfer</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-8898</td>
+                                        <td>Phạm Thu D</td>
+                                        <td>16 May, 2025</td>
+                                        <td>4 items</td>
+                                        <td>8,500,000₫</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                        <td>Momo</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#ORD-8897</td>
+                                        <td>Hoàng Văn E</td>
+                                        <td>16 May, 2025</td>
+                                        <td>1 item</td>
+                                        <td>1,500,000₫</td>
+                                        <td><span class="status-badge cancelled">Cancelled</span></td>
+                                        <td>Cash on Delivery</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Products Reports Tab Content -->
+                <div class="report-content" id="products-content">
+                    <!-- Products report content will go here -->
+                    <div class="coming-soon">
+                        <i class="fas fa-box"></i>
+                        <h2>Product Reports Coming Soon</h2>
+                        <p>We're working on building comprehensive product analytics. This section will be available soon.</p>
+                    </div>
+                </div>
+                
+                <!-- Customers Reports Tab Content -->
+                <div class="report-content" id="customers-content">
+                    <!-- Customers report content will go here -->
+                    <div class="coming-soon">
+                        <i class="fas fa-users"></i>
+                        <h2>Customer Reports Coming Soon</h2>
+                        <p>We're working on building comprehensive customer analytics. This section will be available soon.</p>
+                    </div>
+                </div>
+                
+                <!-- Inventory Reports Tab Content -->
+                <div class="report-content" id="inventory-content">
+                    <!-- Inventory report content will go here -->
+                    <div class="coming-soon">
+                        <i class="fas fa-warehouse"></i>
+                        <h2>Inventory Reports Coming Soon</h2>
+                        <p>We're working on building comprehensive inventory analytics. This section will be available soon.</p>
+                    </div>
+                </div>
+                
+                <!-- Marketing Reports Tab Content -->
+                <div class="report-content" id="marketing-content">
+                    <!-- Marketing report content will go here -->
+                    <div class="coming-soon">
+                        <i class="fas fa-bullhorn"></i>
+                        <h2>Marketing Reports Coming Soon</h2>
+                        <p>We're working on building comprehensive marketing analytics. This section will be available soon.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Export Confirmation Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Export Report</h2>
+                <button class="close-modal" id="closeExportModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="export-icon">
+                    <i class="fas fa-file-export"></i>
+                </div>
+                <p id="exportMessage">Your report is being generated. This may take a moment.</p>
+                <div class="export-progress">
+                    <div class="progress-bar"></div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelExportBtn" class="btn-secondary">Cancel</button>
+                    <button type="button" id="downloadBtn" class="btn-primary" disabled>Download</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast-notification" id="toastNotification">
+        <div class="toast-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="toast-content">
+            <div class="toast-title">Success</div>
+            <div class="toast-message">Report successfully exported!</div>
+        </div>
+        <button class="toast-close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</body>
+</html>
